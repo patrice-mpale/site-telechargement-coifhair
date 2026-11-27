@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coif-Hair : l’outil de gestion de votre salon de coiffure</title>
+<meta name="description" content="Coif-Hair : enregistrez vos prestations, suivez vos dépenses et vos commissions, et gardez un œil sur votre salon en temps réel. Télécharger pour Android.">
+<meta name="theme-color" content="#E81B23">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✂️%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --rouge: #E81B23; --orange: #FF6D00;
+    --fond: #FAF6F5; --carte: #FFFFFF; --texte: #1E1A1A; --doux: #6B6262; --trait: #EADFDD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #171212; --carte: #231C1C; --texte: #F5EEEC; --doux: #B5A8A5; --trait: #3A2F2E; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background: var(--fond); color: var(--texte); line-height: 1.55; }
+  .conteneur { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { background: linear-gradient(135deg, var(--rouge), var(--orange)); color: #fff; padding: 56px 0 64px; text-align: center; }
+  .marque { font-size: 15px; letter-spacing: 3px; font-weight: 700; opacity: .92; }
+  h1 { margin: 14px 0 10px; font-size: clamp(30px, 8vw, 46px); line-height: 1.15; }
+  header p { margin: 0 auto 28px; max-width: 520px; font-size: 18px; opacity: .95; }
+  .bouton { display: inline-block; background: #fff; color: var(--rouge); font-weight: 800; font-size: 18px;
+            padding: 16px 30px; border-radius: 14px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .bouton:active { transform: scale(.98); }
+  .infos { margin-top: 14px; font-size: 14px; opacity: .92; }
+  main { padding: 36px 0 20px; }
+  h2 { font-size: 24px; margin: 40px 0 16px; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .carte { background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; padding: 16px 18px; }
+  .carte b { display: block; margin-bottom: 4px; color: var(--rouge); }
+  .carte span { color: var(--doux); font-size: 15px; }
+  ol { list-style: none; counter-reset: etape; padding: 0; margin: 0; }
+  ol li { counter-increment: etape; position: relative; background: var(--carte); border: 1px solid var(--trait);
+          border-radius: 14px; padding: 14px 16px 14px 56px; margin-bottom: 12px; }
+  ol li::before { content: counter(etape); position: absolute; left: 14px; top: 12px; width: 30px; height: 30px;
+                  border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; text-align: center; line-height: 30px; }
+  .note { background: var(--carte); border-left: 4px solid var(--orange); border-radius: 8px; padding: 12px 16px;
+          color: var(--doux); font-size: 15px; margin-top: 14px; }
+  .hash { word-break: break-all; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+  .contact { text-align: center; margin: 44px 0 8px; }
+  .wa { display: inline-block; background: #25D366; color: #fff; font-weight: 700; padding: 13px 26px;
+        border-radius: 12px; text-decoration: none; }
+  footer { text-align: center; color: var(--doux); font-size: 14px; padding: 28px 20px 40px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteneur">
+    <div class="marque">COIF-HAIR</div>
+    <h1>L’outil pour la gestion de votre salon</h1>
+    <p>Enregistrez chaque prestation, suivez vos dépenses et vos commissions, et gardez un œil sur votre salon en temps réel.</p>
+    <a id="telecharger" class="bouton" href="#" download>⬇ Télécharger pour Android</a>
+    <div class="infos" id="infos"></div>
+  </div>
+</header>
+
+<main class="conteneur">
+
+  <h2>Ce que vous pouvez faire</h2>
+  <div class="grille">
+    <div class="carte"><b>Prestations</b><span>Chaque coupe est enregistrée en quelques secondes, avec le coiffeur et la note du client.</span></div>
+    <div class="carte"><b>Caisse et dépenses</b><span>Suivez ce qui entre, ce qui sort et le solde de votre caisse.</span></div>
+    <div class="carte"><b>Temps réel</b><span>Le propriétaire voit l’activité de ses gérants depuis son propre téléphone.</span></div>
+    <div class="carte"><b>Bilans par jour</b><span>Calculs automatiques et historique de chaque journée.</span></div>
+    <div class="carte"><b>Commissions</b><span>Un montant par coiffeur, déduit en un geste.</span></div>
+    <div class="carte"><b>Protégé par code PIN</b><span>Vos chiffres restent privés, même si quelqu’un prend votre téléphone.</span></div>
+  </div>
+
+  <h2>Installer en 4 étapes</h2>
+  <ol>
+    <li>Touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier à la fin du téléchargement.</li>
+    <li>Si Android le demande, autorisez l’installation depuis ce navigateur (<i>Installer des applications inconnues</i>), puis revenez en arrière.</li>
+    <li>Touchez <b>Installer</b>. Si Google Play Protect affiche un avertissement, choisissez <b>Installer quand même</b> : l’application n’est pas encore sur le Play Store.</li>
+    <li>Ouvrez Coif-Hair, créez votre compte, confirmez votre e-mail avec le code reçu, puis créez votre salon.</li>
+  </ol>
+
+  <div class="note">
+    <b>Essai gratuit :</b> vos 50 premières prestations sont offertes. Ensuite, l’abonnement mensuel se règle par Mobile Money (M-Pesa, Airtel Money ou Orange Money) depuis l’application.
+  </div>
+  <div class="note" id="boite-hash" hidden>
+    <b>Vérifier le fichier (facultatif) :</b> l’empreinte SHA-256 du fichier doit être<br>
+    <span class="hash" id="hash"></span>
+  </div>
+
+  <div class="contact">
+    <h2 style="margin-top:0">Une question ?</h2>
+    <a id="whatsapp" class="wa" href="#">Nous écrire sur WhatsApp</a>
+  </div>
+
+</main>
+
+<footer>© <span id="annee"></span> YUNIDIT Corporation · Kinshasa, RD Congo<br>Application disponible pour Android.</footer>
+
+<script>
+  // ====== À MODIFIER : seules ces lignes changent à chaque nouvelle version ======
+  const CONFIG = {
+    apk: 'coifhair.apk',        // lien du fichier APK (voir le guide d’hébergement)
+    version: '1.0 (test)',      // numéro de version affiché
+    taille: '55 Mo',                 // facultatif, par exemple '28 Mo'
+    sha256: '',                 // facultatif : empreinte du fichier
+    whatsapp: '0864562815'    // numéro sans + ni espaces
+  };
+  // ================================================================================
+
+  document.getElementById('telecharger').href = CONFIG.apk;
+  const infos = ['Version ' + CONFIG.version];
+  if (CONFIG.taille) infos.push(CONFIG.taille);
+  infos.push('Pour Android');
+  document.getElementById('infos').textContent = infos.join(' · ');
+  document.getElementById('whatsapp').href =
+    'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour, j’ai une question sur Coif-Hair.');
+  document.getElementById('annee').textContent = new Date().getFullYear();
+  if (CONFIG.sha256) {
+    document.getElementById('hash').textContent = CONFIG.sha256;
+    document.getElementById('boite-hash').hidden = false;
+  }
+</script>
+</body>
+</html>
