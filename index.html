@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coif-Hair : l’outil de gestion de votre salon de coiffure</title>
-<meta name="description" content="Coif-Hair : enregistrez vos prestations, suivez vos dépenses et vos commissions, et gardez un œil sur votre salon en temps réel. Télécharger pour Android.">
+<meta name="description" content="Coif-Hair : enregistrez vos prestations, suivez vos dépenses et vos commissions, et gardez un œil sur votre salon en temps réel. Télécharger pour Android et iOS.">
 <meta name="theme-color" content="#E81B23">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✂️%3C/text%3E%3C/svg%3E">
 <style>
@@ -24,8 +24,10 @@
   .marque { font-size: 15px; letter-spacing: 3px; font-weight: 700; opacity: .92; }
   h1 { margin: 14px 0 10px; font-size: clamp(30px, 8vw, 46px); line-height: 1.15; }
   header p { margin: 0 auto 28px; max-width: 520px; font-size: 18px; opacity: .95; }
+  .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .bouton { display: inline-block; background: #fff; color: var(--rouge); font-weight: 800; font-size: 18px;
             padding: 16px 30px; border-radius: 14px; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+  .bouton-ios { background: #1E1A1A; color: #fff; }
   .bouton:active { transform: scale(.98); }
   .infos { margin-top: 14px; font-size: 14px; opacity: .92; }
   main { padding: 36px 0 20px; }
@@ -56,7 +58,10 @@
     <div class="marque">COIF-HAIR</div>
     <h1>L’outil pour la gestion de votre salon</h1>
     <p>Enregistrez chaque prestation, suivez vos dépenses et vos commissions, et gardez un œil sur votre salon en temps réel.</p>
-    <a id="telecharger" class="bouton" href="#" download>⬇ Télécharger pour Android</a>
+    <div class="boutons">
+      <a id="telecharger" class="bouton" href="#" download>⬇ Télécharger pour Android</a>
+      <a id="telecharger-ios" class="bouton bouton-ios" href="#" target="_blank" rel="noopener">⬇ Télécharger pour iOS</a>
+    </div>
     <div class="infos" id="infos"></div>
   </div>
 </header>
@@ -73,12 +78,20 @@
     <div class="carte"><b>Protégé par code PIN</b><span>Vos chiffres restent privés, même si quelqu’un prend votre téléphone.</span></div>
   </div>
 
-  <h2>Installer en 4 étapes</h2>
+  <h2>Installer sur Android en 4 étapes</h2>
   <ol>
     <li>Touchez <b>Télécharger pour Android</b>, puis ouvrez le fichier à la fin du téléchargement.</li>
     <li>Si Android le demande, autorisez l’installation depuis ce navigateur (<i>Installer des applications inconnues</i>), puis revenez en arrière.</li>
     <li>Touchez <b>Installer</b>. Si Google Play Protect affiche un avertissement, choisissez <b>Installer quand même</b> : l’application n’est pas encore sur le Play Store.</li>
-    <li>Ouvrez Coif-Hair, créez votre compte, confirmez votre e-mail avec le code reçu, puis créez votre salon.</li>
+    <li>Ouvrez Coifhair, créez votre compte avec votre numéro de téléphone, et créez votre salon ou rejoignez le salon de votre propriétaire via le code d’invitation envoyé par WhatsApp.</li>
+  </ol>
+
+  <h2 id="ios">Installer sur iPhone (iOS) en 4 étapes</h2>
+  <ol>
+    <li>Touchez <b>Télécharger pour iOS</b>. La page de l’application s’ouvre : utilisez <b>Safari</b> (si elle s’ouvre dans un autre navigateur, copiez le lien et collez-le dans Safari).</li>
+    <li>Touchez le bouton <b>Partager</b> (le carré avec une flèche vers le haut), en bas de l’écran.</li>
+    <li>Faites défiler le menu, touchez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b> : l’icône de Coif-Hair apparaît sur votre écran d’accueil.</li>
+    <li>Ouvrez Coifhair depuis son icône, créez votre compte avec votre numéro de téléphone, et créez votre salon ou rejoignez le salon de votre propriétaire via le code d’invitation envoyé par WhatsApp.</li>
   </ol>
 
   <div class="note">
@@ -96,23 +109,25 @@
 
 </main>
 
-<footer>© <span id="annee"></span> YUNIDIT Corporation · Kinshasa, RD Congo<br>Application disponible pour Android.</footer>
+<footer>© <span id="annee"></span> YUNIDIT SARL · Kinshasa, RD Congo<br>Application disponible pour Android et iOS.</footer>
 
 <script>
   // ====== À MODIFIER : seules ces lignes changent à chaque nouvelle version ======
   const CONFIG = {
     apk: 'https://github.com/patrice-mpale/site-telechargement-coifhair/releases/download/v1.0/app-release.apk',        // lien du fichier APK (voir le guide d’hébergement)
+    pwa: 'https://patrie-mpale.github.io/coifhair-pwa/', // lien de la PWA (version iOS) : à remplacer par l’adresse réelle
     version: '1.0 (test)',      // numéro de version affiché
     taille: '55 Mo',                 // facultatif, par exemple '28 Mo'
     sha256: '',                 // facultatif : empreinte du fichier
-    whatsapp: '0864562815'    // numéro sans + ni espaces
+    whatsapp: '0834562815'    // numéro sans + ni espaces
   };
   // ================================================================================
 
   document.getElementById('telecharger').href = CONFIG.apk;
+  document.getElementById('telecharger-ios').href = CONFIG.pwa;
   const infos = ['Version ' + CONFIG.version];
   if (CONFIG.taille) infos.push(CONFIG.taille);
-  infos.push('Pour Android');
+  infos.push('Android et iOS');
   document.getElementById('infos').textContent = infos.join(' · ');
   document.getElementById('whatsapp').href =
     'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Bonjour, j’ai une question sur Coif-Hair.');
